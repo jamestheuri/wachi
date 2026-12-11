@@ -1,48 +1,22 @@
-# 🛡️ wachi
+# wachi
 
-**Check whether a website is safe before your kids visit it.**
+wachi checks whether a website looks safe before your kids visit it.
 
-wachi is a malicious-URL detector built to help parents and guardians secure their children's devices. Paste in a link and a machine-learning model trained on more than 420,000 labelled URLs tells you whether it looks **good** or **bad** (phishing or malicious).
+I built it because I wanted a simple way for parents to protect their children online. You paste in a link, and wachi tells you whether the address looks good or bad (phishing or malicious).
 
-![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
-![scikit-learn](https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK-154F5B?style=flat-square)
-![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white)
-![Accuracy](https://img.shields.io/badge/test_accuracy-97%25-1A6B4E?style=flat-square)
+## How it works
 
----
+wachi only looks at the web address, not the page itself.
 
-## ✨ Features
+1. It splits the address into words, using letters only. For example, `secure-login.paypa1-verify.com` becomes `secure`, `login`, `paypa`, `verify` and `com`.
+2. It counts those words and leaves out common English words like "the".
+3. A Logistic Regression model looks at those counts and decides whether the address is good or bad.
 
-- 🔗 **Instant URL check.** Enter a website name or full link and get a verdict in a second.
-- 🧠 **Machine-learning model** trained on 420,464 real URLs.
-- 🖥️ **Simple web app** built with Streamlit, so anyone can use it without touching code.
-- 📓 **Full notebook** showing how the data was explored, how the models were compared and how the final model was chosen.
+I trained it on 420,464 real web addresses (344,821 good and 75,643 bad). On addresses it hadn't seen before, it got about 97% right. You can see how I explored the data and compared models in `project/project.ipynb`.
 
-## ⚙️ How it works
+## Running it
 
-```
-URL ──► tokenize (letters only) ──► count words (CountVectorizer) ──► Logistic Regression ──► good / bad
-```
-
-1. **Tokenize.** Each URL is split into words using only letters, so `secure-login.paypa1-verify.com` becomes `secure`, `login`, `paypa`, `verify`, `com`.
-2. **Vectorize.** A bag-of-words model counts those words and removes common English stop words.
-3. **Classify.** A Logistic Regression model learns which word patterns appear in malicious URLs.
-4. **Serve.** The trained pipeline is saved as `phishing.pkl` and loaded by the Streamlit app.
-
-## 📊 Results
-
-Trained on **420,464 URLs** (344,821 good, 75,643 bad), with about 25% held back for testing.
-
-| Model | Test accuracy |
-|---|---|
-| Logistic Regression (stemmed words) | 97.1% |
-| Multinomial Naive Bayes | 97.1% |
-| **Logistic Regression pipeline (final model)** | **97.2%** |
-
-The final pipeline was chosen because it works directly on raw URLs, so the app doesn't need a separate preprocessing step.
-
-## 🚀 Getting started
+You need Python 3.
 
 ```bash
 git clone https://github.com/jamestheuri/wachi.git
@@ -52,34 +26,20 @@ cd project
 streamlit run web.py
 ```
 
-Then open the local address Streamlit prints (usually `http://localhost:8501`), paste a URL and click **Check**.
+Then open the address Streamlit shows you (usually http://localhost:8501), paste a link and click **Check**.
 
-## 📁 Project structure
+## What I used
 
-```
-wachi/
-├── project/
-│   ├── data.csv          # 420,464 labelled URLs (url, label)
-│   ├── project.ipynb     # data exploration, model training and comparison
-│   ├── project.py        # the notebook exported as a script
-│   ├── phishing.pkl      # trained model pipeline
-│   └── web.py            # Streamlit web app
-├── requirements.txt
-└── README.md
-```
+Python, scikit-learn, NLTK, pandas and Streamlit.
 
-## ⚠️ Limitations
+## Good to know
 
-- The model looks only at the **text of the URL**, not the content of the page, so a brand-new malicious site with an innocent-looking address may get through.
-- It's a **screening aid**, not a guarantee. Keep using browser safety features and parental controls alongside it.
+Because wachi only checks the address, a new harmful site with a normal-looking address can still get through. Use it alongside your browser's safety features and parental controls, not instead of them.
 
-## 🗺️ Roadmap
+## What I'd like to add next
 
-- [ ] Browser extension that checks links automatically
-- [ ] Parent dashboard with a history of blocked sites
-- [ ] Mobile app built with Flutter
-- [ ] Add page-content features to catch more new threats
+- A browser extension that checks links for you
+- A dashboard where parents can see what was blocked
+- A mobile app built with Flutter
 
-## 👤 Author
-
-**James Theuri** · [Portfolio](https://jamestheuri.github.io) · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)
+James Theuri · [Portfolio](https://jamestheuri.github.io) · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)
