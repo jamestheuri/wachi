@@ -42,4 +42,4 @@ Because wachi only checks the address, a new harmful site with a normal-looking 
 - A dashboard where parents can see what was blocked
 - A mobile app built with Flutter
 
-James Theuri · [Portfolio](https://jamestheuri.github.io) · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)
+James Theuri · [Portfolio](https://jamestheuri.com) · [LinkedIn](https://www.linkedin.com/in/jamestheuri/)
